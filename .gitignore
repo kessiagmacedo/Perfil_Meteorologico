@@ -1,0 +1,18 @@
+# Ambiente virtual e configurações locais
+.venv/
+venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Sistema e editores
+.DS_Store
+.vscode/
+.idea/
+
+# Gráficos gerados (mantém a pasta no repositório)
+visualizations/*
+!visualizations/.gitkeep
