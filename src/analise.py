@@ -30,8 +30,18 @@ COR_FECHADO = '#E84040'
 COR_CLUSTER = ['#2ECC71', '#E67E22', '#9B59B6', '#1ABC9C']
 
 FECHAMENTOS = {
-    '2026-05-06': 'Neblina marítima densa — paralisação até ~8h40',
-    '2026-07-27': 'Nevoeiro marítimo — IFR, 4 voos cancelados',
+    '2026-05-06': {
+        'periodo': 'início da manhã',
+        'descricao': 'Restrições nos primeiros pousos e decolagens; normalização por volta das 09h00–09h30.',
+    },
+    '2026-07-17': {
+        'periodo': 'fim da manhã/início da tarde',
+        'descricao': 'Nevoeiro marítimo denso, com fechamento paralelo do canal da barra de Itajaí e reflexos na malha aérea.',
+    },
+    '2026-07-27': {
+        'periodo': 'noite/madrugada',
+        'descricao': 'Fechamento mais severo; houve tentativa de pouso e arremetida, com pouso seguro por volta das 23h30.',
+    },
 }
 datas_fechamento = pd.to_datetime(list(FECHAMENTOS.keys()))
 print("Datas de fechamento:", datas_fechamento.date.tolist())
@@ -96,13 +106,33 @@ ax.bar(df_diario['Data'], df_diario['fog_risk_score'], color=cores, alpha=0.7, w
 ax.axhline(threshold, color='orange', linestyle='--', linewidth=1.5,
            label=f'Percentil 90 (score = {threshold:.1f})')
 
-for data, desc in FECHAMENTOS.items():
+# Desloca os rótulos para evitar sobreposição, especialmente em julho.
+offsets_anotacoes = {
+    '2026-05-06': (0, 38),
+    '2026-07-17': (-58, 42),
+    '2026-07-27': (58, 68),
+}
+
+for data, evento in FECHAMENTOS.items():
     data_dt = pd.to_datetime(data)
     if data_dt in df_diario['Data'].values:
         score = df_diario.loc[df_diario['Data'] == data_dt, 'fog_risk_score'].values[0]
-        ax.annotate(f' Fechamento\n {data}', xy=(data_dt, score),
-                    xytext=(data_dt, score + 0.8), fontsize=8, color=COR_FECHADO,
-                    arrowprops=dict(arrowstyle='->', color=COR_FECHADO))
+        deslocamento = offsets_anotacoes.get(data, (0, 38))
+        ax.annotate(
+            f"{data_dt.strftime('%d/%m')}\n{evento['periodo']}",
+            xy=(data_dt, score),
+            xytext=deslocamento,
+            textcoords='offset points',
+            ha='center',
+            va='bottom',
+            fontsize=8,
+            fontweight='bold',
+            color=COR_FECHADO,
+            bbox=dict(boxstyle='round,pad=0.35', facecolor='white',
+                      edgecolor=COR_FECHADO, alpha=0.95),
+            arrowprops=dict(arrowstyle='->', color=COR_FECHADO,
+                            linewidth=1.2, connectionstyle='arc3,rad=0.12'),
+        )
 
 p_normal  = mpatches.Patch(color=COR_NORMAL,  label='Dia normal')
 p_fechado = mpatches.Patch(color=COR_FECHADO, label='Dia de fechamento')
