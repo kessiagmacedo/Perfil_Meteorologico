@@ -2,7 +2,7 @@
 
 Projeto de análise exploratória das condições meteorológicas observadas no Aeroporto Internacional de Navegantes (SBNF) em 2026. O estudo procura identificar padrões de temperatura, umidade, pressão, vento, nebulosidade e chuva, com atenção especial às condições associadas a nevoeiro e interrupções operacionais.
 
-![Visão geral do dashboard](docs/images/01_visao_geral.png)
+![Visão geral do dashboard](readme_dashboard/docs/images/01_visao_geral.png)
 
 ## Objetivos
 
@@ -70,31 +70,31 @@ Indicadores do período, temperatura diária (mínima, média e máxima), chuva 
 
 Série diária de qualquer variável com média móvel de 7 dias, distribuição por mês, correlação entre as leituras horárias e relação entre temperatura e umidade por horário.
 
-![Aba Variáveis](docs/images/02_variaveis.png)
+![Aba Variáveis](readme_dashboard/docs/images/02_variaveis.png)
 
 ### Vento
 
 Rosa dos ventos por classe de velocidade e distribuição da velocidade por horário da leitura.
 
-![Aba Vento](docs/images/03_vento.png)
+![Aba Vento](readme_dashboard/docs/images/03_vento.png)
 
 ### Nevoeiro e fechamentos
 
 Escore exploratório de risco de nevoeiro dia a dia, detalhes das datas de fechamento, comparação entre dias de fechamento e dias normais e ranking dos dias de maior risco.
 
-![Aba Nevoeiro e fechamentos](docs/images/04_nevoeiro_fechamentos.png)
+![Aba Nevoeiro e fechamentos](readme_dashboard/docs/images/04_nevoeiro_fechamentos.png)
 
 ### Padrões e anomalias
 
 Agrupamento por KMeans e detecção de anomalias por Isolation Forest, projetados no plano das duas primeiras componentes do PCA. O número de clusters e a proporção esperada de anomalias são ajustáveis.
 
-![Aba Padrões e anomalias](docs/images/05_padroes_anomalias.png)
+![Aba Padrões e anomalias](readme_dashboard/docs/images/05_padroes_anomalias.png)
 
 ### Qualidade dos dados
 
 Mapa de cobertura com o número de leituras por dia e contagem de valores ausentes por variável.
 
-![Aba Qualidade dos dados](docs/images/06_qualidade_dados.png)
+![Aba Qualidade dos dados](readme_dashboard/docs/images/06_qualidade_dados.png)
 
 ## Metodologia
 
